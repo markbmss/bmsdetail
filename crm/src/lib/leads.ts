@@ -16,6 +16,13 @@ export async function updateLeadStatus(id: string, status: LeadStatus): Promise<
   if (error) throw error
 }
 
+/** Permanently deletes a lead. A blocked delete returns no rows rather than an error, so check for that. */
+export async function deleteLead(id: string): Promise<void> {
+  const { data, error } = await supabase.from('leads').delete().eq('id', id).select('id')
+  if (error) throw error
+  if (data.length === 0) throw new Error('הליד לא נמחק. רעננו את הדף ונסו שוב.')
+}
+
 /** Stamps "now" as the last time the WhatsApp button was pressed for this lead, for the board's recency dot. */
 export async function markWhatsAppClicked(id: string): Promise<void> {
   const { error } = await supabase

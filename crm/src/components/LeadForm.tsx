@@ -23,13 +23,17 @@ export default function LeadForm({
   lead,
   onClose,
   onSave,
+  onDelete,
 }: {
   lead: Lead | null
   onClose: () => void
   onSave: (input: LeadInput) => Promise<void>
+  onDelete?: () => Promise<void>
 }) {
   const [input, setInput] = useState<LeadInput>(toInput(lead))
   const [saving, setSaving] = useState(false)
+  const [confirmingDelete, setConfirmingDelete] = useState(false)
+  const [deleting, setDeleting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   function set<K extends keyof LeadInput>(key: K, value: LeadInput[K]) {
@@ -45,6 +49,19 @@ export default function LeadForm({
     } catch (err) {
       setError((err as Error).message)
       setSaving(false)
+    }
+  }
+
+  async function handleDelete() {
+    if (!onDelete) return
+    setDeleting(true)
+    setError(null)
+    try {
+      await onDelete()
+    } catch (err) {
+      setError((err as Error).message)
+      setDeleting(false)
+      setConfirmingDelete(false)
     }
   }
 
@@ -113,14 +130,43 @@ export default function LeadForm({
           <textarea value={input.notes} onChange={(e) => set('notes', e.target.value)} rows={3} />
         </label>
         {error && <p className="form-error">{error}</p>}
-        <div className="form-actions">
-          <button type="button" className="btn-secondary" onClick={onClose}>
-            ביטול
-          </button>
-          <button type="submit" disabled={saving}>
-            {saving ? 'שומר…' : 'שמירה'}
-          </button>
-        </div>
+        {confirmingDelete ? (
+          <div className="delete-confirm" role="alert">
+            <p>למחוק את הליד לצמיתות? אי אפשר לשחזר.</p>
+            <div className="form-actions">
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => setConfirmingDelete(false)}
+                disabled={deleting}
+              >
+                לא, להשאיר
+              </button>
+              <button type="button" className="btn-danger-solid" onClick={handleDelete} disabled={deleting}>
+                {deleting ? 'מוחק…' : 'כן, למחוק'}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="form-actions">
+            {onDelete && (
+              <button
+                type="button"
+                className="btn-danger"
+                onClick={() => setConfirmingDelete(true)}
+                disabled={saving}
+              >
+                מחיקת ליד
+              </button>
+            )}
+            <button type="button" className="btn-secondary" onClick={onClose}>
+              ביטול
+            </button>
+            <button type="submit" disabled={saving}>
+              {saving ? 'שומר…' : 'שמירה'}
+            </button>
+          </div>
+        )}
       </form>
     </Modal>
   )

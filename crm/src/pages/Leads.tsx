@@ -5,6 +5,7 @@ import {
   createLead,
   updateLead,
   updateLeadStatus,
+  deleteLead,
   markWhatsAppClicked,
   convertLead,
   isFollowupDue,
@@ -81,6 +82,14 @@ export default function Leads() {
     await updateLead(editing.id, input)
     setEditing(null)
     await reload()
+  }
+
+  async function handleDelete() {
+    if (!editing) return
+    const { id } = editing
+    await deleteLead(id)
+    setLeads((ls) => ls.filter((l) => l.id !== id))
+    setEditing(null)
   }
 
   async function handleConvert(input: ConvertInput) {
@@ -226,7 +235,14 @@ export default function Leads() {
       )}
 
       {creating && <LeadForm lead={null} onClose={() => setCreating(false)} onSave={handleCreate} />}
-      {editing && <LeadForm lead={editing} onClose={() => setEditing(null)} onSave={handleUpdate} />}
+      {editing && (
+        <LeadForm
+          lead={editing}
+          onClose={() => setEditing(null)}
+          onSave={handleUpdate}
+          onDelete={handleDelete}
+        />
+      )}
       {converting && (
         <ConvertLeadModal lead={converting} onClose={() => setConverting(null)} onConvert={handleConvert} />
       )}

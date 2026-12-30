@@ -663,6 +663,43 @@
   background: var(--surface-hover);
 }
 
+.btn-danger,
+.btn-danger-solid {
+  padding: 9px 18px;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Sits at the far side of the row, away from Save. */
+.btn-danger {
+  margin-inline-end: auto;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: rgba(200, 50, 44, 0.08);
+}
+
+.btn-danger-solid {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.delete-confirm {
+  padding: 14px;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+  background: rgba(200, 50, 44, 0.06);
+}
+
+.delete-confirm p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
 .view-toggle {
   display: flex;
   gap: 4px;
