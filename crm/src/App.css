@@ -35,7 +35,7 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 12px 40px rgba(20, 37, 42, 0.12);
 }
 
 .login-form h1 {
@@ -43,7 +43,7 @@
   letter-spacing: 0.01em;
   margin: 0 0 8px;
   text-align: center;
-  color: var(--accent);
+  color: var(--accent-strong);
 }
 
 .login-form label {
@@ -112,7 +112,7 @@
 .authed-shell-brand > span {
   font-weight: 700;
   letter-spacing: 0.01em;
-  color: var(--accent);
+  color: var(--accent-strong);
   font-size: 15px;
 }
 
@@ -198,7 +198,7 @@
 .today-kpi-value {
   font-size: 36px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-strong);
 }
 
 .today-kpi-label {
@@ -290,7 +290,7 @@
 }
 
 .reminder-row-wa {
-  color: #34d399;
+  color: var(--success);
   font-weight: 600;
   font-size: 13px;
   text-decoration: none;
@@ -302,7 +302,7 @@
 }
 
 .reminder-row-call {
-  color: var(--accent);
+  color: var(--accent-strong);
   font-weight: 600;
   font-size: 13px;
   text-decoration: none;
@@ -396,7 +396,7 @@
   gap: 8px;
 }
 
-.leads-header > button,
+.leads-header-actions > button:not(.btn-secondary),
 .form-actions button[type='submit'] {
   padding: 9px 18px;
   border: none;
@@ -407,7 +407,7 @@
   transition: background 0.15s ease;
 }
 
-.leads-header > button:hover,
+.leads-header-actions > button:not(.btn-secondary):hover,
 .form-actions button[type='submit']:hover:not(:disabled) {
   background: var(--accent-hover);
 }
@@ -467,33 +467,55 @@
   color: var(--text-muted);
 }
 
-.status-new {
-  background: rgba(96, 165, 250, 0.16);
-  color: #93c5fd;
+/* One color per lead status, shared by the badges and the board columns:
+   --status is the solid color, --status-bg the tint, --status-text the
+   readable-on-tint shade. */
+.status-new,
+.board-column-new {
+  --status: #2563eb;
+  --status-bg: #dbe8ff;
+  --status-text: #1a48b0;
 }
-.status-cold {
-  background: rgba(125, 211, 252, 0.16);
-  color: #7dd3fc;
+.status-cold,
+.board-column-cold {
+  --status: #0891b2;
+  --status-bg: #d3f3f9;
+  --status-text: #0b5d72;
 }
-.status-contacted {
-  background: rgba(240, 180, 41, 0.16);
-  color: #f0b429;
+.status-contacted,
+.board-column-contacted {
+  --status: #e09a00;
+  --status-bg: #ffedc2;
+  --status-text: #7a4d00;
 }
-.status-quoted {
-  background: rgba(167, 139, 250, 0.16);
-  color: #c4b5fd;
+.status-quoted,
+.board-column-quoted {
+  --status: #7c3aed;
+  --status-bg: #e9dfff;
+  --status-text: #5a22b8;
 }
-.status-booked {
-  background: rgba(52, 211, 153, 0.16);
-  color: #34d399;
+.status-lost,
+.board-column-lost {
+  --status: #dc3a33;
+  --status-bg: #ffdeda;
+  --status-text: #a3211b;
 }
-.status-done {
-  background: rgba(163, 177, 194, 0.16);
-  color: var(--text-muted);
+.status-booked,
+.board-column-booked {
+  --status: #12a150;
+  --status-bg: #d3f5df;
+  --status-text: #0a6433;
 }
-.status-lost {
-  background: rgba(226, 83, 77, 0.16);
-  color: #f2867f;
+.status-done,
+.board-column-done {
+  --status: #64748b;
+  --status-bg: #e3e8ee;
+  --status-text: #3f4c5e;
+}
+
+.status-badge[class*=' status-'] {
+  background: var(--status-bg, var(--surface-hover));
+  color: var(--status-text, var(--text-muted));
 }
 
 .converted-badge {
@@ -507,7 +529,7 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(4, 9, 18, 0.65);
+  background: rgba(20, 37, 42, 0.45);
   backdrop-filter: blur(2px);
   display: flex;
   align-items: center;
@@ -525,7 +547,7 @@
   border-radius: var(--radius);
   border: 1px solid var(--border);
   padding: 22px 26px 26px;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 24px 70px rgba(20, 37, 42, 0.25);
 }
 
 .modal-header {
@@ -666,17 +688,22 @@
   flex: 0 0 230px;
   display: flex;
   flex-direction: column;
-  background: rgba(255, 255, 255, 0.015);
-  border: 1px solid var(--border);
+  background: var(--status-bg);
+  border: 1px solid var(--status);
   border-radius: var(--radius);
   padding: 12px;
   min-height: 120px;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: box-shadow 0.15s ease;
 }
 
 .board-column-over {
-  border-color: var(--accent);
-  background: rgba(201, 168, 76, 0.06);
+  box-shadow: inset 0 0 0 2px var(--status);
+}
+
+.board-column-header .status-badge {
+  background: var(--status-text);
+  color: #ffffff;
+  font-size: 13px;
 }
 
 .board-column-header {
@@ -689,8 +716,9 @@
 }
 
 .board-column-count {
-  font-size: 12px;
-  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--status-text);
 }
 
 .board-column-cards {
@@ -725,7 +753,7 @@
 
 .board-card-dragging {
   cursor: grabbing;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 12px 30px rgba(20, 37, 42, 0.22);
   opacity: 0.95;
   border-color: var(--accent);
 }
@@ -793,7 +821,7 @@
 }
 
 .back-link:hover {
-  color: var(--accent);
+  color: var(--accent-strong);
 }
 
 .customer-header {
@@ -883,17 +911,17 @@
 }
 
 .coating-status-ok {
-  color: #34d399;
+  color: var(--success);
 }
 
 .coating-status-due,
 .coating-status-expired {
-  color: #f2867f;
+  color: var(--danger);
   font-weight: 600;
 }
 
 .coating-status-expiring {
-  color: #f0b429;
+  color: var(--warning);
   font-weight: 600;
 }
 

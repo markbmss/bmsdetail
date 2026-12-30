@@ -85,7 +85,7 @@ function BoardColumn({
   const { setNodeRef, isOver } = useDroppable({ id: status })
 
   return (
-    <div ref={setNodeRef} className={isOver ? 'board-column board-column-over' : 'board-column'}>
+    <div ref={setNodeRef} className={`board-column board-column-${status}${isOver ? ' board-column-over' : ''}`}>
       <div className="board-column-header">
         <span className={`status-badge status-${status}`}>{leadStatusLabel(status)}</span>
         <span className="board-column-count">{leads.length}</span>

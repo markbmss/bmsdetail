@@ -1,22 +1,26 @@
 :root {
-  --bg: #0d1a1e;
-  --surface: #142a2e;
-  --surface-hover: #1b363b;
-  --border: rgba(173, 196, 191, 0.14);
-  --border-strong: rgba(173, 196, 191, 0.28);
-  --text: #edf3f1;
-  --text-muted: #9fb4b0;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-hover: #f2f5f5;
+  --border: #dfe5e5;
+  --border-strong: #b7c3c3;
+  --text: #14252a;
+  --text-muted: #566669;
   --accent: #d1a84e;
-  --accent-hover: #e6c47c;
+  --accent-hover: #c0963a;
+  /* Gold is too pale to read as text on white, so text uses this shade. */
+  --accent-strong: #80590c;
   --accent-text: #0d1a1e;
-  --danger: #e2534d;
+  --danger: #c8322c;
+  --success: #0b7350;
+  --warning: #8f5a00;
   --radius: 16px;
   --radius-sm: 10px;
 
   font: 16px/1.5 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
   background: var(--bg);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 * {
